@@ -1,0 +1,82 @@
+[
+  {
+    "id": "bio1",
+    "title": "生物学",
+    "grade": "八年级",
+    "volume": "上册",
+    "width": 0.185,
+    "height": 0.26,
+    "thickness": 0.0078,
+    "color": "#349664"
+  },
+  {
+    "id": "bio2",
+    "title": "生物学",
+    "grade": "八年级",
+    "volume": "下册",
+    "width": 0.185,
+    "height": 0.26,
+    "thickness": 0.0082,
+    "color": "#238e6e"
+  },
+  {
+    "id": "history",
+    "title": "世界历史",
+    "grade": "九年级",
+    "volume": "上册",
+    "width": 0.185,
+    "height": 0.26,
+    "thickness": 0.0086,
+    "color": "#b75260"
+  },
+  {
+    "id": "chinese",
+    "title": "语文",
+    "grade": "九年级",
+    "volume": "下册",
+    "width": 0.185,
+    "height": 0.26,
+    "thickness": 0.0126,
+    "color": "#d6826b"
+  },
+  {
+    "id": "chemistry",
+    "title": "化学",
+    "grade": "九年级",
+    "volume": "上册",
+    "width": 0.185,
+    "height": 0.26,
+    "thickness": 0.009,
+    "color": "#364567"
+  },
+  {
+    "id": "physics",
+    "title": "物理",
+    "grade": "九年级",
+    "volume": "全一册",
+    "width": 0.185,
+    "height": 0.26,
+    "thickness": 0.012,
+    "color": "#13636e"
+  },
+  {
+    "id": "morals1",
+    "title": "道德与法治",
+    "grade": "九年级",
+    "volume": "上册",
+    "width": 0.185,
+    "height": 0.26,
+    "thickness": 0.0076,
+    "color": "#93618a"
+  },
+  {
+    "id": "morals2",
+    "title": "道德与法治",
+    "grade": "九年级",
+    "volume": "下册",
+    "width": 0.185,
+    "height": 0.26,
+    "thickness": 0.0064,
+    "color": "#866385"
+  }
+]

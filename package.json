@@ -1,0 +1,29 @@
+{
+  "name": "summer-campus",
+  "version": "1.0.0",
+  "description": "那年夏天 · 南山中学 3D 校园漫游（网页版）",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node verify.mjs",
+    "test:walk": "node check.mjs",
+    "test:weather": "node check-weather.mjs",
+    "test:materials": "node check-pbr.mjs",
+    "test:map": "node check-map.mjs",
+    "test:entry": "node check-entry.mjs",
+    "test:annex": "node check-annex.mjs",
+    "gallery": "node weather-views.mjs"
+  },
+  "dependencies": {
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.51.1",
+    "esbuild": "0.25.1"
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9f9f4">
+<meta name="description" content="tianTel 的个人作品集。走进《那年夏天》，在浏览器里漫游广东揭西县南山中学。">
+<title>tianTel · 个人作品集</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="home.css">
+<script src="home.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<header id="top"><div class="wrap nav">
+<a href="#top" class="brand"><img src="mark.svg" width="35" height="35" alt="">tianTel</a>
+<nav aria-label="主页导航"><a href="#work">作品</a><a href="#photos">相册</a><a href="#about">关于我</a>
+<a class="git" href="https://github.com/tianTel" target="_blank" rel="noopener">GitHub <svg><use href="#out"/></svg></a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div>
+<h1>你好，我是 <span>tianTel<svg viewBox="0 0 160 14" aria-hidden="true"><path d="M3 11Q62 -1 154 6M24 12Q89 3 136 9"/></svg></span></h1>
+<p>我用代码和 3D 建模，记录记忆里的地方。</p>
+</div>
+<svg class="sun" viewBox="0 0 120 100" aria-hidden="true">
+<path d="M25 65 Q28 24 65 26 Q98 28 94 66Z" fill="#ffce46" stroke="none"/>
+<path d="M22 64C24 17 94 9 93 62M8 68Q61 64 110 66M28 78l64-2M46 86l26-1M11 43l-7-3M28 26l-8-9M43 18l-3-10M61 15l1-12M80 19l5-11M96 29l10-9M104 46l11-3M48 44v4m20-4v4m-15 6q6 6 11-1"/>
+</svg>
+</section>
+<section id="work" class="hero" aria-label="代表作品">
+<img class="scenery" src="images/noon.jpg" alt="阳光下的教学楼" fetchpriority="high">
+<div class="shade"></div>
+<div class="heroText">
+<div class="category">3D 校园漫游 <i></i> WebGL</div>
+<h2>那年夏天</h2>
+<p>广东 · 揭西县南山中学</p>
+<a id="play" class="primary" href="campus/index.html">进入校园 <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="slides">
+<span aria-live="polite" id="counter">01 / 04</span>
+<button aria-label="上一幅封面" data-step="-1"><svg class="back"><use href="#arrow"/></svg></button>
+<button aria-label="下一幅封面" data-step="1"><svg><use href="#arrow"/></svg></button>
+</div>
+</section>
+<div class="info">
+<span>浏览器直接游玩 · 首次加载约 66 MB</span>
+<div><a href="campus/index.html" download="那年夏天.html">离线版 <svg><use href="#download"/></svg></a><a href="campus/source.zip" download>源码 <svg><use href="#download"/></svg></a></div>
+</div>
+<section id="photos">
+<div class="sectionHead"><h2>校园光影</h2><span>游戏内截图</span></div>
+<div class="gallery"></div>
+</section>
+<section id="about">
+<h2>关于我</h2>
+<div><p>我是 tianTel。做《那年夏天》时，我对照校园照片，把操场边的绿篱、连廊的方砖和树荫坡上垂下来的枝叶，一点点放进了网页。</p>
+<p>进校园后，可以按 T 换个时间，或者让操场下一场雨。按 G 打开地图，找一间亮着灯的教室。</p>
+<a class="profile" href="https://github.com/tianTel" target="_blank" rel="noopener">在 GitHub 上找到我 <svg><use href="#out"/></svg></a></div>
+</section>
+</main>
+<footer class="wrap"><small>© tianTel · 个人作品，非学校官方网站</small><a href="#top">回到顶部 ↑</a></footer>
+<dialog aria-labelledby="caption">
+<form method="dialog"><button aria-label="关闭图片" autofocus>×</button></form>
+<img class="large" alt="">
+<div class="bar"><span id="caption" aria-live="polite"></span><button data-step="-1" aria-label="上一张"><svg class="back"><use href="#arrow"/></svg></button><button data-step="1" aria-label="下一张"><svg><use href="#arrow"/></svg></button></div>
+</dialog>
+</body></html>

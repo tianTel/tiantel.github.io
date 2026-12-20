@@ -1,0 +1,170 @@
+{
+  "grass_ground_diff_4k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/grass_ground/grass_ground_diff_4k.jpg",
+    "name": "grass_ground",
+    "channel": "Diffuse",
+    "size": 15545899,
+    "md5": "2c7e91c41c1664a67ff3cbb74dd8ed5b"
+  },
+  "grass_ground_nor_gl_4k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/grass_ground/grass_ground_nor_gl_4k.jpg",
+    "name": "grass_ground",
+    "channel": "nor_gl",
+    "size": 24470903,
+    "md5": "bb888911342e2ca1486cb5b908b21798"
+  },
+  "grass_ground_ao_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_ao_1k.jpg",
+    "name": "grass_ground",
+    "channel": "AO",
+    "size": 968681,
+    "md5": "de85b335b1dafb6a9296b93563607f4d"
+  },
+  "grass_ground_rough_2k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_ground/grass_ground_rough_2k.jpg",
+    "name": "grass_ground",
+    "channel": "Rough",
+    "size": 1525000,
+    "md5": "0685285b42a7110ce0876f676a2f79c2"
+  },
+  "rubberized_track_diff_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rubberized_track/rubberized_track_diff_1k.jpg",
+    "name": "rubberized_track",
+    "channel": "Diffuse",
+    "size": 768955,
+    "md5": "43c4cec5ce3578919440af1491d3c50e"
+  },
+  "rubberized_track_nor_gl_2k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubberized_track/rubberized_track_nor_gl_2k.jpg",
+    "name": "rubberized_track",
+    "channel": "nor_gl",
+    "size": 5402713,
+    "md5": "c1f2b1e3d1fbbcb69a898fce59a1d3d7"
+  },
+  "rubberized_track_ao_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rubberized_track/rubberized_track_ao_1k.jpg",
+    "name": "rubberized_track",
+    "channel": "AO",
+    "size": 916902,
+    "md5": "6b13abf4e7b55065e853f473d1a9cc6a"
+  },
+  "rubberized_track_rough_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rubberized_track/rubberized_track_rough_1k.jpg",
+    "name": "rubberized_track",
+    "channel": "Rough",
+    "size": 235053,
+    "md5": "67107f2b5a3eb70ffa67fbbcf0123ecb"
+  },
+  "brown_leather_albedo_2k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_albedo_2k.jpg",
+    "name": "brown_leather",
+    "channel": "Diffuse",
+    "size": 2137518,
+    "md5": "1bd381c43817743a2affdd1ce2d193c7"
+  },
+  "brown_leather_nor_gl_2k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_nor_gl_2k.jpg",
+    "name": "brown_leather",
+    "channel": "nor_gl",
+    "size": 3030702,
+    "md5": "6e86bbaf5e995c4154b76a1e4b0f4f1c"
+  },
+  "brown_leather_ao_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_ao_1k.jpg",
+    "name": "brown_leather",
+    "channel": "AO",
+    "size": 421319,
+    "md5": "1852002bfccee92642945b43f713fe54"
+  },
+  "brown_leather_rough_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_rough_1k.jpg",
+    "name": "brown_leather",
+    "channel": "Rough",
+    "size": 686142,
+    "md5": "0f3a0148c8d2d25fbeca67e64e79bca0"
+  },
+  "metal_plate_02_diff_4k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/metal_plate_02/metal_plate_02_diff_4k.jpg",
+    "name": "metal_plate_02",
+    "channel": "Diffuse",
+    "size": 10488395,
+    "md5": "c4370bd32fb9dd0f2ce58d4c2ede618e"
+  },
+  "metal_plate_02_nor_gl_4k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/metal_plate_02/metal_plate_02_nor_gl_4k.jpg",
+    "name": "metal_plate_02",
+    "channel": "nor_gl",
+    "size": 1723616,
+    "md5": "c262a7bd862510551b5912fad22066d7"
+  },
+  "metal_plate_02_ao_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_ao_1k.jpg",
+    "name": "metal_plate_02",
+    "channel": "AO",
+    "size": 208277,
+    "md5": "c44c71fadf644d3dfad82e9a8b4c1c37"
+  },
+  "metal_plate_02_rough_2k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_rough_2k.jpg",
+    "name": "metal_plate_02",
+    "channel": "Rough",
+    "size": 3818263,
+    "md5": "4d719f94800aaf6a77cf8b22ce503116"
+  },
+  "metal_plate_02_metal_2k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_metal_2k.jpg",
+    "name": "metal_plate_02",
+    "channel": "Metal",
+    "size": 2021136,
+    "md5": "9f65637f90a08e036f978d8d2ca288ca"
+  },
+  "rubber_tiles_diff_4k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rubber_tiles/rubber_tiles_diff_4k.jpg",
+    "name": "rubber_tiles",
+    "channel": "Diffuse",
+    "size": 7971930,
+    "md5": "d8c328b7b89bf14bd019f7a275d4eb27"
+  },
+  "rubber_tiles_nor_gl_4k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rubber_tiles/rubber_tiles_nor_gl_4k.jpg",
+    "name": "rubber_tiles",
+    "channel": "nor_gl",
+    "size": 11680991,
+    "md5": "0768da3a367d886c45d0290a7d35b851"
+  },
+  "rubber_tiles_ao_1k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rubber_tiles/rubber_tiles_ao_1k.jpg",
+    "name": "rubber_tiles",
+    "channel": "AO",
+    "size": 294901,
+    "md5": "4444c250917c3d52e7a78b55547830e6"
+  },
+  "rubber_tiles_rough_4k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rubber_tiles/rubber_tiles_rough_4k.jpg",
+    "name": "rubber_tiles",
+    "channel": "Rough",
+    "size": 12081846,
+    "md5": "6e6a5536cc8e47031c869317c1441d95"
+  },
+  "grass_bermuda_01_diff_2k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/grass_bermuda_01/grass_bermuda_01_diff_2k.jpg",
+    "name": "grass_bermuda_01",
+    "channel": "Diffuse",
+    "size": 494673,
+    "md5": "16d1d5cccc2966fff5abeeb2e91b44a2"
+  },
+  "grass_bermuda_01_alpha_2k.jpg": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/grass_bermuda_01/grass_bermuda_01_alpha_2k.jpg",
+    "name": "grass_bermuda_01",
+    "channel": "Alpha",
+    "size": 405566,
+    "md5": "48eba54cb2fffb9b35431f3c4f7a5c80"
+  },
+  "je_gray_park_1k.hdr": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/je_gray_park_1k.hdr",
+    "name": "je_gray_park",
+    "channel": "hdri",
+    "size": 1523559,
+    "md5": "42da0fb0407bf23140eb1b4627ef1174"
+  }
+}

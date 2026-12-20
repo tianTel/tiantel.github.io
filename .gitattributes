@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ktx2 binary
+*.jpg binary
+*.hdr binary
+*.webp binary
+*.glb binary
