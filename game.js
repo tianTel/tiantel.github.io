@@ -16,8 +16,10 @@ import {createWeather} from './weather.js'
 const $=id=>document.getElementById(id)
 const icon=id=>'<svg><use href="#'+id+'"/></svg>'
 const names=window.CAMPUS_VIEWS
-$('coverImg').src=window.PHOTOS[0]
-document.querySelectorAll('#original img').forEach((el,i)=>el.src=window.PHOTOS[i])
+if(!window.CAMPUS_STREAM){
+ $('coverImg').src=window.PHOTOS[0]
+ document.querySelectorAll('#original img').forEach((el,i)=>el.src=window.PHOTOS[i])
+}
 const view=$('view'),hud=$('hud'),keys=new Set(),audio=createSound()
 const clock=campusTime()
 let weather,weatherElapsed=0,refreshTime
@@ -58,8 +60,10 @@ function jump(){
  if(!playing||airborneY!==null)return
  airborneY=groundY;stepOffset=0;verticalSpeed=3.8;bob=0;jumpButton.disabled=true
 }
-let readingDesk=false,outdoorPose=null
+let readingDesk=false,outdoorPose=null,returnView=null,snapLens=true
+function relocate(){returnView=null;snapLens=true;clearControls()}
 function reset(){
+ relocate()
  readingDesk=false;outdoorPose=null
  x=0;z=14.52;pitch=-.206;yaw=0;bob=walk=0
  groundY=map.height(x,z);stepOffset=0;land()
@@ -95,6 +99,7 @@ function atlas(){
   if(!$('deskChoices').hidden)$('deskChoices').scrollIntoView({block:'nearest'})
  }
  document.querySelectorAll('[data-outdoor]').forEach(b=>b.onclick=()=>{
+  relocate()
   readingDesk=false
   outdoorPose=outdoorViews[Number(b.dataset.outdoor)]
   const {eye,target}=outdoorPose
@@ -105,6 +110,7 @@ function atlas(){
   start();toast(outdoorPose.name+' · 移动或跳跃恢复正常视角',1600)
  })
  document.querySelectorAll('[data-desk],[data-art]').forEach(b=>b.onclick=()=>{
+  relocate()
   outdoorPose=null
   if(b.hasAttribute('data-art')){
    x=4.91;z=27;groundY=map.height(x,z,6.4)
@@ -118,6 +124,7 @@ function atlas(){
   const [name,X,Z,Y,P,storey]=b.hasAttribute('data-annex')?annexViews[Number(b.dataset.annex)]:b.hasAttribute('data-gate')?gateViews[Number(b.dataset.gate)]:
    b.hasAttribute('data-bend')?trackView:b.hasAttribute('data-garden')?benchView:b.hasAttribute('data-west')?westViews[Number(b.dataset.west)]:b.hasAttribute('data-field')?pitView:
    b.hasAttribute('data-room')?interiors[Number(b.dataset.room)]:b.hasAttribute('data-climb')?climbs[Number(b.dataset.climb)]:stops[Number(b.dataset.stop)]
+  relocate()
   readingDesk=false;outdoorPose=null
   x=X;z=Z;yaw=Y;pitch=P;walk=bob=0
   groundY=map.height(x,z,storey);stepOffset=0
@@ -127,9 +134,9 @@ function atlas(){
 }
 $('atlas').onclick=atlas
 function resize(){
- if(!renderer)return
- cam.aspect=innerWidth/innerHeight
- cam.fov=cam.aspect<1?78:65;cam.updateProjectionMatrix()
+ if(!renderer||!cam)return
+ cam.aspect=Math.max(1,innerWidth)/Math.max(1,innerHeight)
+ cam.updateProjectionMatrix()
  graphics.resize()
 }
 window.addEventListener('resize',resize)
@@ -148,7 +155,27 @@ function pause(){
  document.exitPointerLock?.()
  hud.hidden=true;$('pauseBtn').hidden=true
 }
+let streaming=false,skyMaps,skyUpgrade
+function refreshSky(){
+ if(!window.CAMPUS_STREAM||skyUpgrade||!['high','ultra'].includes(graphics.quality))return
+ skyUpgrade=weatherTextures(renderer,window.CAMPUS_STREAM.sky).then(maps=>{
+  for(const [key,map] of Object.entries(maps)){
+   skyMaps[key].value.dispose()
+   skyMaps[key].value=map.value
+  }
+ }).catch(e=>{skyUpgrade=null;console.warn('保留基础天空',e)})
+}
+async function streamDetail(){
+ await graphics.materials.select(graphics.quality)
+ refreshSky()
+ if(!renderer.capabilities.isWebGL2||!renderer.extensions.has('EXT_color_buffer_float'))return
+ try{
+  window.CAMPUS_PBR.park=await window.CAMPUS_STREAM.environment()
+  graphics.hdr=parkLight(scene,renderer)
+ }catch(e){console.warn('使用基础环境光',e)}
+}
 function start(){
+ if(window.CAMPUS_STREAM&&!streaming){streaming=true;setTimeout(streamDetail,300)}
  clock.tick(0);clock.save()
  $('shade').classList.remove('live')
  started=true;playing=true;page='';clean=false;hud.hidden=false
@@ -165,7 +192,9 @@ function start(){
 }
 function home(){
  pause();started=false;page='';$('cover').hidden=false;$('shade').hidden=true
- $('tools').hidden=false;age=0;reset()
+ $('tools').hidden=false;age=0
+ if(!map)return
+ reset()
  ;[,x,z,yaw,pitch]=stops[0]
  groundY=map.height(x,z)
 }
@@ -232,6 +261,7 @@ function graphicsMenu(){
   const applied=graphics.select(b.dataset.mode)
   refresh()
   await applied
+  refreshSky()
   if(page==='graphics')refresh()
  }
  $('statBox').checked=!$('performance').hidden
@@ -291,7 +321,7 @@ function album(end=false){
 }
 $('original').onclick=()=>detail(0,true)
 $('close').onclick=back;$('shade').onclick=e=>{if(e.target===$('shade'))back()}
-$('guide').onclick=guide;$('play').onclick=start
+$('guide').onclick=guide;$('play').disabled=true;$('play').onclick=start
 $('pauseBtn').onclick=menu;$('collection').onclick=()=>album()
 $('audio').onclick=()=>{
  silent=!silent;audio.setEnabled(!silent);audio.setActive(playing)
@@ -299,7 +329,9 @@ $('audio').onclick=()=>{
 }
 $('fs').hidden=!document.fullscreenEnabled
 $('fs').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});$('fs').blur()}
+let lockChanged=0
 document.addEventListener('pointerlockchange',()=>{
+ lockChanged=performance.now();drag=null
  if(!document.pointerLockElement&&playing)menu()
 })
 window.addEventListener('blur',()=>{if(playing)menu()})
@@ -310,7 +342,7 @@ window.addEventListener('keydown',e=>{
   if(e.repeat)return
   if(code==='Escape'&&page)back()
   else if((code==='KeyM'&&page==='album')||(code==='KeyG'&&page==='map')||(code==='KeyT'&&page==='time'))back()
-  else if(code==='Enter'&&!page&&!$('play').disabled&&document.activeElement===document.body)start()
+  else if(code==='Enter'&&!page&&!$('play').disabled&&document.activeElement===document.body)$('play').click()
   else if((page==='detail'||page==='originals')&&code.startsWith('Arrow'))$(code==='ArrowLeft'?'prev':'next').click()
   return
  }
@@ -332,6 +364,7 @@ function turn(dx,dy,s=.0023){if(readingDesk)return;yaw-=dx*s;pitch=clamp(pitch-d
 view.onpointerdown=e=>{
  if(!playing||e.button!==0)return
  if(document.pointerLockElement){capture();return}
+ if(drag)return
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,d:0}
  view.setPointerCapture(e.pointerId)
 }
@@ -346,10 +379,17 @@ view.onpointerup=e=>{
  if(drag.d<5&&playing)capture()
  drag=null
 }
+view.onpointercancel=view.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
+window.addEventListener('orientationchange',clearControls)
 document.addEventListener('mousemove',e=>{
- if(playing&&document.pointerLockElement===view)turn(e.movementX,e.movementY)
+ if(!playing||document.pointerLockElement!==view)return
+ // Ignore cursor warps from re-centering and display changes.
+ const limit=performance.now()-lockChanged<140?90:360
+ if(Math.abs(e.movementX)>limit||Math.abs(e.movementY)>limit)return
+ turn(e.movementX,e.movementY)
 })
 $('stick').onpointerdown=e=>{
+ if(!playing||joystick!=null||e.button!==0)return
  joystick=e.pointerId;$('stick').setPointerCapture(e.pointerId);stick(e)
 }
 function stick(e){
@@ -360,7 +400,10 @@ function stick(e){
  stickX=dx/l;stickY=dy/l;$('stick').firstElementChild.style.transform='translate('+stickX*35+'px,'+stickY*35+'px)'
 }
 $('stick').onpointermove=stick
-$('stick').onlostpointercapture=()=>{stickX=stickY=0;joystick=null;$('stick').firstElementChild.style.transform=''}
+$('stick').onpointerup=$('stick').onpointercancel=$('stick').onlostpointercapture=e=>{
+ if(e.pointerId!==joystick)return
+ stickX=stickY=0;joystick=null;$('stick').firstElementChild.style.transform=''
+}
 $('shutter').onclick=capture
 jumpButton.onpointerdown=e=>{if(e.button===0){e.preventDefault();jump()}}
 jumpButton.onclick=e=>{if(e.detail===0)jump()}
@@ -372,15 +415,12 @@ function inspectDesk(index){
 }
 function move(dt){
  const k=key=>Number(keys.has(key))
- yaw+=dt*1.79*(k('ArrowLeft')-k('ArrowRight'));pitch=clamp(pitch+dt*1.21*(k('ArrowUp')-k('ArrowDown')),-1.38,1.38)
  const a=k('KeyD')-k('KeyA')+stickX,b=k('KeyS')-k('KeyW')+stickY
- if(outdoorPose&&(Math.hypot(a,b)>.001||airborneY!==null)){
-  stepOffset=outdoorPose.eye[1]-groundY-1.68
-  outdoorPose=null
+ if((outdoorPose||readingDesk)&&(Math.hypot(a,b)>.001||airborneY!==null)){
+  returnView={pos:cam.position.clone(),q:cam.quaternion.clone(),lens:cam.fov,time:0}
+  outdoorPose=null;readingDesk=false
  }
  if(readingDesk){
-  if(Math.hypot(a,b)>.001||airborneY!==null)readingDesk=false
-  else{
    if(readingDesk==='art'){
     cam.position.set(5.035,7.659,26.972)
     cam.rotation.set(-.305,-Math.PI/2-.048,0,'YXZ')
@@ -391,9 +431,10 @@ function move(dt){
     cam.fov=Math.atan(Math.max(.193,.261/cam.aspect)/.525)*360/Math.PI
    }
    cam.updateProjectionMatrix();cam.updateMatrixWorld()
+   snapLens=false
    return
-  }
  }
+ yaw+=dt*1.79*(k('ArrowLeft')-k('ArrowRight'));pitch=clamp(pitch+dt*1.21*(k('ArrowUp')-k('ArrowDown')),-1.38,1.38)
  const run=(k('ShiftLeft')||k('ShiftRight')),v=(run?6.35:3.4)*dt/Math.max(1,Math.hypot(a,b))
  const dx=(Math.cos(yaw)*a+Math.sin(yaw)*b)*v,dz=(-Math.sin(yaw)*a+Math.cos(yaw)*b)*v
  let ox=x,oz=z
@@ -412,8 +453,8 @@ function move(dt){
   toast('左转往宿舍楼，直行上台阶到前院，右转往综合楼',3000)
  }
  // Ease the eye over each nosing, while collision and take-off use actual treads.
- if(!dt||airborneY!==null)stepOffset=0
- else{
+ if(airborneY!==null)stepOffset=0
+ else if(dt>0){
   const atStone=Math.abs(x-westSteps.x)<westSteps.width/2&&z>=westSteps.foot-.4&&z<=westHead+.4
   const atSchool=floor>=2.85&&z>21.36&&z<38&&Math.abs(x)<30
   const atAnnex=inAnnex(x,z)||onPorch(x,z)||onPorch(ox,oz)
@@ -432,11 +473,20 @@ function move(dt){
  // Reduce wide-angle distortion inside the room, easing across each threshold.
  const indoors=Math.abs(groundY-6.4)<.02&&x>=-4.1&&x<=7.15&&z>21.85&&z<31.9
  const lens=outdoorPose?outdoorPose.fov+(cam.aspect<1?13:0):cam.aspect<1?78:indoors?50:inAnnex(x,z)?62:65
- if(Math.abs(lens-cam.fov)>.01){
-  cam.fov=dt?lens+(cam.fov-lens)*Math.exp(-7*dt):lens
-  cam.updateProjectionMatrix()
+ cam.rotation.set(pitch,yaw,0,'YXZ')
+ let fov=snapLens?lens:lens+(cam.fov-lens)*Math.exp(-7*dt)
+ snapLens=false
+ if(returnView){
+  const from=returnView
+  from.time+=dt
+  const t=T.MathUtils.smoothstep(from.time,0,.38)
+  cam.position.lerp(from.pos,1-t)
+  cam.quaternion.slerp(from.q,1-t)
+  fov=from.lens+(lens-from.lens)*t
+  if(t===1)returnView=null
  }
- cam.rotation.set(pitch,yaw,0,'YXZ');cam.updateMatrixWorld()
+ if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
+ cam.updateMatrixWorld()
 }
 const front=new T.Vector3(),v=new T.Vector3()
 function focus(){
@@ -506,7 +556,7 @@ function animateWorld(){
 }
 function frame(t){
  if((playing||page==='time')&&!document.hidden){
-  const ms=Math.max(0,t-prev),seconds=Math.min(ms/1000,2),dt=Math.min(seconds,.095)
+  const ms=Math.max(0,t-prev),seconds=Math.min(ms/1000,2),dt=Math.min(seconds,ms>200 ? .04 : .095)
   prev=t;weatherElapsed+=seconds;age+=dt
   clock.tick(seconds,!playing)
   if(playing){graphics.measure(ms);move(dt);focus()}
@@ -523,25 +573,33 @@ document.addEventListener('visibilitychange',()=>{
 import {loadBookImages} from './book-images.js'
 import {loadScans} from './scans.js'
 async function init(){
- await Promise.all([loadScans(),loadBookImages()])
  const aerial=new Image()
  aerial.src=window.CAMPUS_AERIAL
- await aerial.decode()
+ await Promise.all([loadScans(),loadBookImages(),aerial.decode()])
  graphics=createGraphics(view,$('performance'))
  renderer=graphics.renderer
  const maps=weatherTextures(renderer)
  scene=new T.Scene();cam=new T.PerspectiveCamera(65,1,.06,460)
- resize();map=world(scene,aerial)
+ resize()
+ await window.CAMPUS_STREAM?.stage('生成校园…')
+ map=world(scene,aerial)
  graphics.hdr=parkLight(scene,renderer)
+ await window.CAMPUS_STREAM?.stage('载入林荫道…')
  slopeDetail=await loadSlope(scene,map.useTrees,renderer.capabilities.isWebGL2)
  move(0);animateWorld()
  // The first animation pass creates the instanced shrubs and avenue meshes.
  await graphics.prepared
  graphics.materials.attach(scene)
- weather=createWeather(scene,graphics,map,clock,await maps,audio)
+ skyMaps=await maps
+ weather=createWeather(scene,graphics,map,clock,skyMaps,audio)
  animateWorld()
+ if(window.CAMPUS_STREAM&&renderer.extensions.has('KHR_parallel_shader_compile')){
+  await window.CAMPUS_STREAM.stage('准备光影…')
+  await renderer.compileAsync(scene,cam)
+ }
+ await window.CAMPUS_STREAM?.stage('绘制首帧…')
  renderer.render(scene,cam)
  $('play').innerHTML='开始漫游 '+icon('arrow');$('play').disabled=false
  requestAnimationFrame(frame)
 }
-init().catch(e=>{console.error(e);$('play').textContent='场景加载失败';document.querySelector('main p').textContent='请用支持 WebGL 的新版 Chrome 或 Edge 打开，确认已启用硬件加速。'})
+init().catch(e=>{console.error(e);$('play').textContent='点击重试';$('play').onclick=()=>location.reload();$('play').disabled=false;document.querySelector('main p').textContent='请用支持 WebGL 的新版 Chrome 或 Edge 打开，确认已启用硬件加速。'})

@@ -30,7 +30,7 @@ export function createGraphics(view,panel) {
  const maxShadow=Math.min(renderer.capabilities.maxTextureSize,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),modest?4096:8192)
  const shadowSize=()=>Math.min(maxShadow,({low:1024,high:4096,ultra:8192})[effective()]||2048)
  const materials=createMaterials(renderer)
- const prepared=materials.select(effective())
+ const prepared=window.CAMPUS_STREAM?Promise.resolve():materials.select(effective())
  const limits=gl.getParameter(gl.MAX_VIEWPORT_DIMS)
  function resize(){
    const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight)

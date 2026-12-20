@@ -49,4 +49,4 @@ viewer.addEventListener('keydown',event => {
 viewer.addEventListener('click',event => {
   if (event.target === viewer) viewer.close()
 })
-if (location.protocol.startsWith('http')) $('#play').href = 'campus/'
+$('#play').href = location.protocol.startsWith('http') ? 'campus/' : 'campus/offline.html'

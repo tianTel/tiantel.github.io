@@ -18,6 +18,7 @@ function targets(renderer){
 }
 
 async function transcode(pack,targets,cap,previous){
+  if(pack.load)pack=await pack.load(cap,previous)
   const url=URL.createObjectURL(new Blob([pack.worker],{type:'text/javascript'}))
   let worker,timer
   try{
@@ -211,16 +212,16 @@ export function createMaterials(renderer){
   }
   return {
     attach(scene){
-      if(!current)return
-      bind=collect(scene)
-      bind(textures)
+      if(!supported)return
+      bind=maps=>{bind=collect(scene);bind(maps)}
+      if(current)bind(textures)
     },
     async select(quality){
       if(!supported||failed)return
       goal=Math.min(max,quality==='low'?1024:quality==='high'||quality==='ultra'?4096:2048)
       if(!working&&goal!==current){
         working=update().catch(e=>{
-          failed=true
+          failed=!pack.load
           console.warn('高清材质加载失败，保留现有材质',e)
         }).finally(()=>{working=null})
       }

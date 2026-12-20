@@ -1,3 +1,4 @@
+import {slopeLayout} from './slope-codec.js'
 import {scans} from './scans.js'
 import {avenueDetails} from './avenue-details.js'
 import * as T from 'three'
@@ -6,10 +7,16 @@ import {gunzipSync} from 'three/addons/libs/fflate.module.js'
 
 // Match the Blender vertex colours. The slope remains one local GLB inside the HTML.
 export async function loadSlope(scene,shareTrees,webgl2){
- const bin=atob(window.SLOPE), bytes=new Uint8Array(bin.length)
- for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i)
+ let bytes=window.SLOPE
+ if(typeof bytes==='string'){
+  const bin=atob(bytes)
+  bytes=new Uint8Array(bin.length)
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i)
+ }
  delete window.SLOPE
- const model=await new GLTFLoader().parseAsync(gunzipSync(bytes).buffer,'')
+ const glb=gunzipSync(bytes)
+ if(window.CAMPUS_STREAM)slopeLayout(glb)
+ const model=await new GLTFLoader().parseAsync(glb.buffer,'')
  const grain=new Uint8Array(256*256)
  let seed=147
  for(let i=0;i<grain.length;i++){

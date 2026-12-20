@@ -1,6 +1,13 @@
 // Appended to the pinned three.js Basis Universal transcoder in a private Blob.
 // These are our own 2D ETC1S files. Skip levels above the selected GPU budget.
 function unpackBase64(s){
+  if(s instanceof Uint8Array)return s
+  if(s.chunks){
+    const file=new Uint8Array(s.size)
+    let pos=0
+    for(const data of s.chunks){file.set(data,pos);pos+=data.length}
+    return file
+  }
   if(Uint8Array.fromBase64)return Uint8Array.fromBase64(s)
   const b=atob(s),a=new Uint8Array(b.length)
   for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i)

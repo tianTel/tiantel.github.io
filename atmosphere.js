@@ -7,11 +7,11 @@ import grain from './assets/weather/grain.webp'
 
 const {smoothstep,lerp}=T.MathUtils
 const PI=Math.PI
-export async function weatherTextures(renderer){
+export async function weatherTextures(renderer,sources={day,dusk,cloud,stars,grain}){
  const maps={}
  const limit=Math.min(4096,renderer.capabilities.maxTextureSize)
  const loader=new T.TextureLoader()
- await Promise.all(Object.entries({day,dusk,cloud,stars,grain}).map(async([key,url])=>{
+ await Promise.all(Object.entries(sources).map(async([key,url])=>{
   const m=await loader.loadAsync(url)
   if(m.image.width>limit){
    const reduced=document.createElement('canvas')

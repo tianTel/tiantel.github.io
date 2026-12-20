@@ -6,7 +6,7 @@ import {RGBELoader} from 'three/addons/loaders/RGBELoader.js'
 export function parkLight(scene,renderer){
   const hdr=window.CAMPUS_PBR?.park
   if(!hdr||!renderer.capabilities.isWebGL2||!renderer.extensions.has('EXT_color_buffer_float'))return false
-  const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(hdr):Uint8Array.from(atob(hdr),x=>x.charCodeAt(0))
+  const bytes=hdr instanceof Uint8Array?hdr:Uint8Array.fromBase64?Uint8Array.fromBase64(hdr):Uint8Array.from(atob(hdr),x=>x.charCodeAt(0))
   try{
     const {data,width,height}=new RGBELoader().setDataType(T.FloatType).parse(bytes.buffer)
     const pixels=new Uint16Array(data.length)

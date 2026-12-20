@@ -13,7 +13,9 @@ npm test
 node site-build.mjs
 ```
 
-直接打开 `public/index.html` 即可预览。下面的游戏单独构建说明适用于未设置 `CAMPUS_PAGES` 的新终端。
+直接打开 `public/index.html` 可预览主页，游戏入口会打开单文件离线版。要测试在线版，运行 `npm run test:online` 或用本地静态服务器托管 `public/`，访问 `/campus/`。在线版先加载压缩模型和适合设备的基础图像，进入漫游后按画质下载高清材质。相册原图在查看时下载。离线版 `/campus/offline.html` 保留完整的内嵌资源。
+
+下面的游戏单独构建说明适用于未设置 `CAMPUS_PAGES` 的新终端。
 
 ## 那年夏天 · 南山中学
 
