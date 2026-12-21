@@ -124,12 +124,13 @@ function atlas(){
   const [name,X,Z,Y,P,storey]=b.hasAttribute('data-annex')?annexViews[Number(b.dataset.annex)]:b.hasAttribute('data-gate')?gateViews[Number(b.dataset.gate)]:
    b.hasAttribute('data-bend')?trackView:b.hasAttribute('data-garden')?benchView:b.hasAttribute('data-west')?westViews[Number(b.dataset.west)]:b.hasAttribute('data-field')?pitView:
    b.hasAttribute('data-room')?interiors[Number(b.dataset.room)]:b.hasAttribute('data-climb')?climbs[Number(b.dataset.climb)]:stops[Number(b.dataset.stop)]
+  const ox=x,oz=z
   relocate()
   readingDesk=false;outdoorPose=null
   x=X;z=Z;yaw=Y;pitch=P;walk=bob=0
   groundY=map.height(x,z,storey);stepOffset=0
   land()
-  start();toast(name,1100)
+  start();locationNotice(ox,oz,name)
  })
 }
 $('atlas').onclick=atlas
@@ -140,6 +141,18 @@ function resize(){
  graphics.resize()
 }
 window.addEventListener('resize',resize)
+const annexNotice='综合楼室内 · 非现实模样'
+function locationNotice(ox,oz,destination){
+ const inside=inAnnex(x,z)
+ if(inside&&!inAnnex(ox,oz)){
+  toast(annexNotice,4200)
+ }else if(destination){
+  toast(destination,1100)
+ }else if(!inside&&inAnnex(ox,oz)&&$('notice').textContent===annexNotice){
+  clearTimeout(noticeTimer)
+  $('notice').textContent=''
+ }
+}
 function toast(msg,delay=2200){
  clearTimeout(noticeTimer);$('notice').textContent=msg
  noticeTimer=setTimeout(()=>$('notice').textContent='',delay)
@@ -235,6 +248,9 @@ function openTime(){
  prev=performance.now()
 }
 $('climate').onclick=openTime
+const qualityNote=window.CAMPUS_STREAM
+ ? '<details class="qualityNote"><summary>画质说明 · 为什么刚进入时有点模糊？</summary><p>进入校园后会继续加载高清材质。部分贴图经过压缩，近看时细节会少一些。自动模式下，手机通常使用 1K 材质，电脑通常使用 2K 材质。</p><p>在「暂停 → 画面设置」选择「精细」或「极致」，支持的设备最高可加载 4K 材质和原版天空。离线版保留原始模型和完整贴图。</p></details>'
+ : '<details class="qualityNote"><summary>离线版画质说明</summary><p>离线版包含原始模型和完整贴图，无需联网加载。实际显示的细节取决于画质档位和设备性能。</p></details>'
 function graphicsMenu(){
  const info={
   auto:'根据帧率调节分辨率，保留近处的枝叶和建筑细节。',
@@ -246,7 +262,7 @@ function graphicsMenu(){
  const buttons=Object.entries(graphics.modes).map(([id,label])=>'<button data-mode="'+id+'">'+label+'</button>').join('')
  show('graphics','<h2>画面设置</h2><div class="device"><b>'+graphics.api+'</b><span id="adapter"></span>'+
   (graphics.software?'<small>当前为软件渲染。请在浏览器设置里启用图形加速，并重启浏览器。</small>':'')+
-  '</div><div id="quality" role="group" aria-label="画质">'+buttons+'</div><p id="qualityInfo"></p>'+
+  '</div><div id="quality" role="group" aria-label="画质">'+buttons+'</div><p id="qualityInfo"></p>'+qualityNote+
   '<label id="statToggle">显示性能数据'+(touch?'':'　V')+'<input id="statBox" type="checkbox"></label><button class="gold" id="applyGraphics">继续漫游</button>')
  $('adapter').textContent=graphics.device
  const modes=document.querySelectorAll('[data-mode]')
@@ -276,6 +292,7 @@ function guide(){
  tip.className='row'
  tip.innerHTML='<b>'+(touch?'左上角时钟':'T')+'</b>时间与天气'
  $('ok').before(tip)
+ tip.insertAdjacentHTML('afterend',qualityNote)
  const legal=document.createElement('details')
  legal.className='licenses'
  legal.innerHTML='<summary>开源许可与素材来源 · GPL-3.0-only</summary><pre></pre>'
@@ -449,6 +466,7 @@ function move(dt){
   groundY=map.height(x,z,groundY)
  }
  const l=Math.hypot(x-ox,z-oz),floor=groundY
+ if(l>0)locationNotice(ox,oz)
  if(!clean&&oz<turnZ&&z>=turnZ&&Math.abs(x)<2&&Math.cos(yaw)<-.8){
   toast('左转往宿舍楼，直行上台阶到前院，右转往综合楼',3000)
  }

@@ -195,10 +195,11 @@ export function mapHTML(x,z,yaw,groundY,detail){
  <div id="deskChoices" hidden>${bookViews.map(([name],i)=>'<button data-desk="'+i+'">'+name+'</button>').join('')}</div>
  <details class="annexList"${annex?' open':''}>
  <summary>综合楼室内　·　楼层导览</summary>
+ <p>综合楼室内为创作场景，非现实模样。楼层布局和陈设仅供漫游体验。</p>
  <button data-annex="0">一楼门厅　·　右前方上楼</button>
  ${rooms.map(([a,b],i)=>'<div><b>'+(i+1)+'F</b><button data-annex="'+(i*2+1)+'">'+a+'</button><button data-annex="'+(i*2+2)+'">'+b+'</button>'+
  (i>=2?'<button data-annex="'+(i+7)+'">卫生间</button><button data-annex="'+(i+9)+'">教学楼连廊</button>':'')+'</div>').join('')}
- <p>教师办公室与卫生间在连廊口相对。具体楼层和陈设按现有资料推测。</p></details>
+ <p>教师办公室与卫生间在连廊口相对。</p></details>
  <p>进校门右转到综合楼，左转往宿舍楼，直行上台阶到前院。金色表示已留影。</p>
  <div id="stops">${gateViews.map(([name],i)=>'<button data-gate="'+i+'">'+name+'</button>').join('')}${stops.map(([name],i)=>'<button data-stop="'+i+'">'+name+'</button>').join('')}${climbs.map(([name],i)=>'<button data-climb="'+i+'">'+name+'</button>').join('')}${westViews.map(([name],i)=>'<button data-west="'+i+'">'+name+'</button>').join('')}</div>`
 }

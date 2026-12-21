@@ -1,6 +1,9 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .licenses{font-size:13px;color:#48645a}
 .licenses summary{cursor:pointer}
+.qualityNote{padding:11px 14px;background:#e8eee4;color:#245b50;border-radius:12px;font-size:14px;line-height:1.6}
+.qualityNote summary{cursor:pointer;font-weight:600}
+#content .qualityNote p{font-size:14px;margin-top:8px}
 .licenses pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:34vh;overflow:auto;user-select:text;font:13px/1.6 monospace}
 :root{--gold:#ffd16d;--pad:clamp(20px,3.4vw,70px);--brush:STXingkai,KaiTi,STKaiti,serif}
 html,body{background:#102e30;color:white;user-select:none;margin:0;height:100%;overflow:hidden;font:16px "Microsoft YaHei",sans-serif}

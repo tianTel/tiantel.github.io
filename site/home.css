@@ -43,7 +43,11 @@ i{display:inline-block;width:4px;height:4px;background:#ffda5b;border-radius:50%
 .back{transform:rotate(180deg)}
 #counter{font:15px monospace;margin-right:10px}
 .info{border-bottom:1px solid var(--line);padding:19px 0 25px;font-size:14px;color:#5d6472;gap:10px;flex-wrap:wrap}
-.info>div{gap:25px;color:var(--ink);font-weight:600}
+.info>div{align-self:flex-start;gap:25px;color:var(--ink);font-weight:600}
+.qualityNote{flex:1 1 260px;min-width:0}
+.qualityNote summary{cursor:pointer;width:fit-content;font-weight:600;color:var(--ink)}
+.qualityNote summary::marker,.qualityNote summary:hover{color:var(--blue)}
+.qualityNote p{max-width:48em;line-height:1.85;margin-top:10px}
 .sectionHead{margin:56px 0 20px;align-items:baseline}
 h2{font-size:30px;letter-spacing:-1px;line-height:1.25}
 .sectionHead span,footer{color:#636978;font-size:14px}
